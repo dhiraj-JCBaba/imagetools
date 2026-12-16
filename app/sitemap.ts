@@ -7,7 +7,14 @@ export const dynamic = "force-dynamic"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
-  const routes = ["/", ...TOOL_DEFINITIONS.map((tool) => tool.href)]
+  const routes = [
+    "/",
+    ...TOOL_DEFINITIONS.map((tool) => tool.href),
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms-of-service",
+  ]
 
   return routes.map((path) => ({
     url: getCanonicalUrl(path),

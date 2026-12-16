@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="./app/icon.svg" alt="iloveimage" width="120">
+    <img src="./app/icon.png" alt="iloveimage" width="120">
 </p>
 
 # iloveimage
