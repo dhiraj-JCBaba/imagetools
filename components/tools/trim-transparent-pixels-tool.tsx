@@ -193,7 +193,7 @@ export function TrimTransparentPixelsTool() {
     return (
       <FileDropzone
         title="Trim transparent pixels from logos, icons, and stickers"
-        description="Upload or paste a transparent PNG or WebP image and imagetools will detect the visible bounds automatically."
+        description="Upload or paste a transparent PNG or WebP image and iloveimage will detect the visible bounds automatically."
         accept={TRANSPARENT_RASTER_IMAGE_ACCEPT}
         acceptedFormatsLabel="Transparent PNG or WebP"
         helperText="Works best for assets with transparent padding around the subject."
@@ -331,7 +331,7 @@ export function TrimTransparentPixelsTool() {
               <Crop />
               <AlertTitle>Analyzing transparency</AlertTitle>
               <AlertDescription>
-                imagetools is scanning the image for the first and last visible
+                iloveimage is scanning the image for the first and last visible
                 pixels.
                 {isLargeAnalysisImage
                   ? " This is a large image, so analysis may take a moment."

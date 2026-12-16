@@ -18,7 +18,7 @@ import { Separator } from "@/components/ui/separator"
 import { createPageMetadata, getCanonicalUrl } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Home | imagetools",
+  title: "Free Online Image Tools",
   description:
     "Free, open-source image tools for resizing, cropping, converting, trimming transparent pixels, and rasterizing SVGs directly in your browser.",
   path: "/",
@@ -114,27 +114,6 @@ export default function Page() {
           </ul>
         </div>
 
-        {/* <Card className="rounded-[1.5rem] border bg-card shadow-sm">
-          <CardHeader className="gap-3">
-            <div className="flex items-center gap-3">
-              <ShieldCheck aria-hidden="true" className="size-5 text-primary" />
-              <CardTitle className="text-xl">Files Stay Local</CardTitle>
-            </div>
-            <CardDescription className="leading-6">
-              The core tool flows run on-device, so common edits stay private
-              and feel fast.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Alert>
-              <AlertTitle>Simple workflow</AlertTitle>
-              <AlertDescription>
-                Choose a tool, drop in a file, preview the result, and export
-                immediately.
-              </AlertDescription>
-            </Alert>
-          </CardContent>
-        </Card> */}
       </section>
 
       <Separator />

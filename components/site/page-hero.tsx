@@ -12,7 +12,7 @@ type PageHeroProps = {
 }
 
 export function PageHero({
-  badge = "imagetools",
+  badge = "iloveimage",
   title,
   description,
   icon: Icon,

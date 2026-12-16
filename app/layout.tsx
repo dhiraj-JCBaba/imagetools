@@ -9,12 +9,10 @@ import {
   SITE_KEYWORDS,
   SITE_LOCALE,
   SITE_NAME,
-  SITE_REPOSITORY_URL,
   getCanonicalUrl,
   getSocialImageUrl,
   getSiteUrl,
 } from "@/lib/site-metadata"
-import { Analytics } from "@vercel/analytics/next"
 
 const siteUrl = getSiteUrl()
 const socialImageUrl = getSocialImageUrl()
@@ -98,12 +96,10 @@ export default function RootLayout({
         description: SITE_DESCRIPTION,
         url: siteUrl,
         inLanguage: "en-US",
-        sameAs: [SITE_REPOSITORY_URL],
       },
       {
         "@type": "SoftwareSourceCode",
         name: SITE_NAME,
-        codeRepository: SITE_REPOSITORY_URL,
         license: "https://opensource.org/license/mit",
         url: siteUrl,
         programmingLanguage: ["TypeScript"],
@@ -131,7 +127,6 @@ export default function RootLayout({
           <div className="min-h-svh overflow-x-hidden">
             <SiteHeader />
             <main id="main-content">{children}</main>
-            <Analytics />
             <SiteFooter />
           </div>
         </ThemeProvider>

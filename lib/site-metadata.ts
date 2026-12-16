@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 
-export const SITE_NAME = "imagetools"
-export const SITE_URL = "https://imagetools.colinkim.dev"
-export const SITE_REPOSITORY_URL = "https://github.com/colinvkim/imagetools"
+export const SITE_NAME = "iloveimage"
+export const SITE_URL = "https://iloveimage.app"
 export const SITE_TAGLINE =
   "Free, open-source image utilities that keep files on your device."
 export const SITE_DESCRIPTION =
@@ -67,7 +66,6 @@ export function createToolStructuredData({
       name: SITE_NAME,
       url: getSiteUrl(),
     },
-    codeRepository: SITE_REPOSITORY_URL,
   }
 }
 

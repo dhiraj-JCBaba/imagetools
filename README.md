@@ -1,8 +1,8 @@
 <p align="center">
-    <img src="./app/icon.svg" alt="imagetools" width="120">
+    <img src="./app/icon.svg" alt="iloveimage" width="120">
 </p>
 
-# imagetools
+# iloveimage
 
 A collection of fast, client-side image utilities that run directly in your browser. Resize, crop, convert, trim, and rasterize — no uploads, no servers, no waiting.
 
@@ -11,9 +11,9 @@ A collection of fast, client-side image utilities that run directly in your brow
 ![Tailwind](https://img.shields.io/badge/Tailwind%20v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
-## Why imagetools?
+## Why iloveimage?
 
-Most online image tools send your files to a server. That means waiting for uploads, trusting someone else with your images, and hitting rate limits. imagetools runs everything client-side using Canvas APIs and browser-native processing. Drop a file, make the change, export immediately. Your images never leave your machine.
+Most online image tools send your files to a server. That means waiting for uploads, trusting someone else with your images, and hitting rate limits. iloveimage runs everything client-side using Canvas APIs and browser-native processing. Drop a file, make the change, export immediately. Your images never leave your machine.
 
 ## Features
 
@@ -44,8 +44,7 @@ Most online image tools send your files to a server. That means waiting for uplo
 ## Installation
 
 ```bash
-git clone https://github.com/colinvkim/imagetools.git
-cd imagetools
+cd iloveimage
 pnpm install
 ```
 
@@ -83,7 +82,7 @@ pnpm format
 ## Project Structure
 
 ```
-imagetools/
+iloveimage/
 ├── app/
 │   ├── layout.tsx                    # Root layout (theme, metadata)
 │   ├── page.tsx                      # Homepage — tool grid
@@ -139,7 +138,6 @@ imagetools/
 - **Tailwind CSS v4**
 - **shadcn/ui-style** component primitives
 - **Lucide React** — icons
-- **@vercel/analytics** — usage analytics
 - **next-themes** — dark mode support
 - **Prettier** — code formatting
 

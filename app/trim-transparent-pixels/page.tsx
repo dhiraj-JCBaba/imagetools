@@ -18,7 +18,7 @@ export default function TrimTransparentPixelsPage() {
   return (
     <ToolPage
       title="Trim Transparent Padding from Images"
-      description="Upload a transparent PNG or WebP image and imagetools will detect the visible bounds, preview the tighter crop, and export the result locally."
+      description="Upload a transparent PNG or WebP image and iloveimage will detect the visible bounds, preview the tighter crop, and export the result locally."
       path="/trim-transparent-pixels"
       accent={tool.accent}
     >
