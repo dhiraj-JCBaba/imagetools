@@ -20,7 +20,7 @@ const socialImageUrl = getSocialImageUrl()
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: SITE_NAME,
+    default: `${SITE_NAME} – Free Browser Image Tools`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
+    icon: "/iloveimage-mark.png",
+    shortcut: "/iloveimage-mark.png",
   },
   robots: {
     index: true,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: SITE_NAME,
+    title: `${SITE_NAME} – Free Online Image Tools`,
     description: SITE_DESCRIPTION,
     url: getCanonicalUrl("/"),
     siteName: SITE_NAME,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    title: `${SITE_NAME} – Free Online Image Tools`,
     description: SITE_DESCRIPTION,
     images: [socialImageUrl],
   },

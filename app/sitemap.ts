@@ -1,20 +1,18 @@
 import type { MetadataRoute } from "next"
 
+import { TOOL_DEFINITIONS } from "@/components/site/tool-data"
 import { getCanonicalUrl } from "@/lib/site-metadata"
 
-const SITE_ROUTES = [
-  "/",
-  "/resize-image",
-  "/raster-convert",
-  "/svg-to-png",
-  "/circle-crop",
-  "/aspect-ratio-crop",
-  "/rounded-corners",
-  "/trim-transparent-pixels",
-] as const
+export const dynamic = "force-dynamic"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return SITE_ROUTES.map((path) => ({
+  const lastModified = new Date()
+  const routes = ["/", ...TOOL_DEFINITIONS.map((tool) => tool.href)]
+
+  return routes.map((path) => ({
     url: getCanonicalUrl(path),
+    lastModified,
+    changeFrequency: path === "/" ? "weekly" : "monthly",
+    priority: path === "/" ? 1 : 0.8,
   }))
 }

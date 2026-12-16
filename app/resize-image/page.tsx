@@ -6,9 +6,9 @@ import { ResizeImageTool } from "@/components/tools/resize-image-tool"
 import { createPageMetadata } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Resize Images",
+  title: "Resize Images – Free Online Image Tool | iloveimage",
   description:
-    "Free browser-based image resizer for PNG, JPG, and WebP files with exact dimensions and aspect-ratio controls.",
+    "Shrink large photos for sharing or enlarge artwork to fit a layout. Set exact dimensions and export instantly in your browser; your files stay local.",
   path: "/resize-image",
 })
 
@@ -17,8 +17,8 @@ const tool = getToolDefinition("/resize-image")
 export default function ResizeImagePage() {
   return (
     <ToolPage
-      title="Resize Image"
-      description="Upload a raster image, keep the aspect ratio locked if you want, and export a resized version locally without uploading anything."
+      title="Set Image Dimensions in Seconds"
+      description="Enter a width and height, preserve proportions when needed, and save the resized image directly from your browser."
       path="/resize-image"
       accent={tool.accent}
     >

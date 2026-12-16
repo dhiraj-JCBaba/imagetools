@@ -6,9 +6,9 @@ import { TrimTransparentPixelsTool } from "@/components/tools/trim-transparent-p
 import { createPageMetadata } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Trim Transparent Pixels",
+  title: "Trim Transparent Edges – Free Online PNG Tool | iloveimage",
   description:
-    "Free browser-based tool that removes transparent padding from PNG and WebP images by auto-cropping the visible bounds.",
+    "Remove transparent margins from logos and icons in seconds. Detect visible bounds and download a tightly cropped PNG or WebP directly in your browser.",
   path: "/trim-transparent-pixels",
 })
 
@@ -17,8 +17,8 @@ const tool = getToolDefinition("/trim-transparent-pixels")
 export default function TrimTransparentPixelsPage() {
   return (
     <ToolPage
-      title="Trim Transparent Padding from Images"
-      description="Upload a transparent PNG or WebP image and iloveimage will detect the visible bounds, preview the tighter crop, and export the result locally."
+      title="Cut Away Empty Transparent Borders"
+      description="Find the visible artwork automatically, review the close crop, and export a trimmed transparent image."
       path="/trim-transparent-pixels"
       accent={tool.accent}
     >

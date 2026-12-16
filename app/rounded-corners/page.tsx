@@ -6,9 +6,9 @@ import { ToolPage } from "@/components/site/tool-page"
 import { createPageMetadata } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Round Image Corners",
+  title: "Round Image Corners – Free Online Image Tool | iloveimage",
   description:
-    "Free browser-based tool to add rounded corners to an image and export a transparent PNG locally.",
+    "Give square image corners a softer look without opening a full editor. Set a corner radius and export a transparent PNG instantly in your browser.",
   path: "/rounded-corners",
 })
 
@@ -17,8 +17,8 @@ const tool = getToolDefinition("/rounded-corners")
 export default function RoundedCornersPage() {
   return (
     <ToolPage
-      title="Add Rounded Corners to Images"
-      description="Crop if you want to, keep the original aspect ratio if you don’t, and export a transparent PNG entirely in the browser."
+      title="Soften Image Corners in One Step"
+      description="Adjust the corner radius to suit your design, then save a transparent image with the original proportions preserved."
       path="/rounded-corners"
       accent={tool.accent}
     >

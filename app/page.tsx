@@ -18,9 +18,9 @@ import { Separator } from "@/components/ui/separator"
 import { createPageMetadata, getCanonicalUrl } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Free Online Image Tools",
+  title: "Image Tools – Free Online Image Tools | iloveimage",
   description:
-    "Free, open-source image tools for resizing, cropping, converting, trimming transparent pixels, and rasterizing SVGs directly in your browser.",
+    "Resize, crop, convert, or clean up pictures without uploading. Choose a tool and get a finished image instantly in your browser, with files kept on-device.",
   path: "/",
   keywords: [
     "browser image tools",
@@ -40,9 +40,9 @@ export default function Page() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Free Open-Source Image Tools",
+    name: "iloveimage Image Toolkit",
     description:
-      "A collection of free, open-source image utilities for resizing, converting, cropping, and cleaning up files directly in the browser.",
+      "Browser-based tools for quick image resizing, cropping, conversion, and cleanup.",
     url: getCanonicalUrl("/"),
     hasPart: TOOL_DEFINITIONS.map((tool) => ({
       "@type": "SoftwareApplication",
@@ -77,7 +77,7 @@ export default function Page() {
 
           <div className="space-y-4">
             <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Fast image tools that work directly in your browser.
+              Everyday image edits, ready in a click.
             </h1>
             <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
               Resize, crop, convert, and clean up images without sending them to

@@ -14,7 +14,16 @@ import {
 } from "@/components/ui/card"
 
 export const metadata: Metadata = {
-  title: "Page Not Found",
+  title: { absolute: "Page unavailable | iloveimage" },
+  description:
+    "This address is unavailable. Choose an image tool to resize, crop, or convert a file instantly in your browser while your image stays on your device.",
+  openGraph: {
+    title: "Page unavailable | iloveimage",
+    description:
+      "This address is unavailable. Choose an image tool to resize, crop, or convert a file instantly in your browser while your image stays on your device.",
+    siteName: "iloveimage",
+    type: "website",
+  },
   robots: {
     index: false,
     follow: false,

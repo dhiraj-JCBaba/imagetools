@@ -6,9 +6,9 @@ import { AspectRatioCropTool } from "@/components/tools/aspect-ratio-crop-tool"
 import { createPageMetadata } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Crop Images",
+  title: "Crop to Ratio – Free Online Image Crop Tool | iloveimage",
   description:
-    "Free browser-based image cropper with preset aspect ratios like 1:1, 4:5, 3:2, and 16:9 for PNG, JPG, and WebP files.",
+    "Preparing an image for a post or banner? Crop to a preset ratio or custom frame and download your image instantly in the browser, without uploading.",
   path: "/aspect-ratio-crop",
 })
 
@@ -17,8 +17,8 @@ const tool = getToolDefinition("/aspect-ratio-crop")
 export default function AspectRatioCropPage() {
   return (
     <ToolPage
-      title="Crop Images"
-      description="Upload a raster image, choose a preset aspect ratio or go freeform, and export the cropped result locally without uploading anything."
+      title="Crop Images to Any Aspect Ratio"
+      description="Pick a ready-made frame for social posts and banners, or shape a custom crop around your subject."
       path="/aspect-ratio-crop"
       accent={tool.accent}
     >

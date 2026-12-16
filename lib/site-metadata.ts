@@ -3,9 +3,9 @@ import type { Metadata } from "next"
 export const SITE_NAME = "iloveimage"
 export const SITE_URL = "https://iloveimage.app"
 export const SITE_TAGLINE =
-  "Free, open-source image utilities that keep files on your device."
+  "Quick image edits, right in your browser."
 export const SITE_DESCRIPTION =
-  "Free, open-source image tools for resizing, cropping, converting, and cleaning up files directly in your browser."
+  "Resize, crop, convert, or clean up pictures without uploading. Choose a tool and get a finished image instantly in your browser, with files kept on-device."
 export const SITE_LOCALE = "en_US"
 export const SITE_KEYWORDS = [
   "image tools",
@@ -84,7 +84,7 @@ export function createPageMetadata({
   const socialImageUrl = getSocialImageUrl()
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: [...SITE_KEYWORDS, ...keywords],
     alternates: {

@@ -17,7 +17,7 @@ export default function OpenGraphImage() {
         height: "100%",
         display: "flex",
         background:
-          "radial-gradient(circle at top left, rgba(56,189,248,0.25), transparent 28%), radial-gradient(circle at bottom right, rgba(45,212,191,0.18), transparent 24%), linear-gradient(160deg, #020617 0%, #0f172a 52%, #111827 100%)",
+          "radial-gradient(circle at top left, rgba(251,113,133,0.28), transparent 30%), radial-gradient(circle at bottom right, rgba(124,58,237,0.24), transparent 28%), linear-gradient(160deg, #160f20 0%, #21162b 52%, #121b35 100%)",
         color: "#f8fafc",
         fontFamily:
           "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -70,8 +70,8 @@ export default function OpenGraphImage() {
                   position: "relative",
                   borderRadius: 26,
                   background:
-                    "linear-gradient(145deg, #38bdf8 0%, #14b8a6 56%, #0f766e 100%)",
-                  boxShadow: "0 18px 42px rgba(20,184,166,0.32)",
+                    "linear-gradient(145deg, #fb7185 0%, #d946ef 55%, #3b82f6 100%)",
+                  boxShadow: "0 18px 42px rgba(217,70,239,0.32)",
                 }}
               >
                 <div
@@ -128,7 +128,7 @@ export default function OpenGraphImage() {
                     color: "rgba(226,232,240,0.7)",
                   }}
                 >
-                  Open-source image utilities
+                  Fast browser image editing
                 </div>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default function OpenGraphImage() {
                   maxWidth: 740,
                 }}
               >
-                Image tools that stay on your device.
+                Image edits, without the wait.
               </div>
               <div
                 style={{
