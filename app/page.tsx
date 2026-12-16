@@ -116,6 +116,16 @@ export default function Page() {
 
       </section>
 
+      <section aria-label="Sponsored content">
+        <script
+          async
+          fetchPriority="high"
+          data-cfasync="false"
+          src="https://bauval.org/21/f7ad115c07cf8e2865bf7251649e8d8b"
+        />
+        <div id="container-f7ad115c07cf8e2865bf7251649e8d8b" />
+      </section>
+
       <Separator />
 
       <section className="space-y-5">

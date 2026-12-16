@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/site-metadata"
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy – iloveimage",
   description:
-    "Learn how iloveimage handles images, browser storage, cookies, and advertising. Core edits stay in your browser, and no ad network is currently installed.",
+    "Learn how iloveimage processes images locally and handles browser storage, cookies, and third-party advertising from abscloud.org and bauval.org.",
   path: "/privacy-policy",
 })
 
@@ -41,24 +41,27 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>Cookies and browser storage</h2>
         <p>
-          The site does not currently use advertising or analytics cookies. The
+          iloveimage does not set a first-party cookie for image editing. The
           appearance setting may be saved in your browser&apos;s local storage
-          so the light or dark theme can be remembered. Local storage is held
-          by your browser and is not a cookie. Your browser and the hosting
-          provider may process basic connection data when pages and assets are
-          requested.
+          so the light or dark theme can be remembered. The advertising scripts
+          on this site are provided by abscloud.org and bauval.org; those
+          providers and their partners may set or read cookies, use local
+          storage or similar technologies, and process connection information
+          such as your IP address when their ads load. Your browser and the
+          hosting provider may also process basic connection data when pages
+          and assets are requested.
         </p>
       </section>
       <section>
         <h2>Advertising networks</h2>
         <p>
-          iloveimage does not currently display third-party ads or load Google
-          AdSense. If Google AdSense or another advertising network is enabled
-          in the future, that provider may use cookies, web beacons, IP
+          Advertising content is loaded from abscloud.org and bauval.org. The
+          networks serving that content may use cookies, web beacons, IP
           addresses, or similar technologies to deliver ads, limit repeated
           ads, measure performance, prevent fraud, or personalize advertising.
-          The provider&apos;s data use would be subject to its own privacy
-          terms and settings. Google explains its practices in its{" "}
+          iloveimage does not currently load Google AdSense. If AdSense or
+          another network is added, its data use will be subject to its own
+          privacy terms and settings. Google explains its practices in its{" "}
           <a
             href="https://support.google.com/adsense/answer/7549925"
             target="_blank"

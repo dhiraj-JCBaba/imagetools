@@ -109,6 +109,12 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className="font-sans antialiased">
+      <head>
+        <script
+          data-cfasync="false"
+          src="https://abscloud.org/1/22e8ecaaf883942e8a7d826217b1388a"
+        />
+      </head>
       <body className="min-h-svh bg-background text-foreground">
         <script
           id="structured-data-site"
@@ -130,6 +136,10 @@ export default function RootLayout({
             <SiteFooter />
           </div>
         </ThemeProvider>
+        <script
+          data-cfasync="false"
+          src="https://bauval.org/14/fd1cf49a4aac15e4abf07c1cdf5917a7"
+        />
       </body>
     </html>
   )
