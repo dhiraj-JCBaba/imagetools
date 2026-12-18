@@ -11,6 +11,8 @@ export type BlogPost = {
 }
 
 function getApiOrigin() {
+  if (!DHROOPAI_API_ORIGIN) throw new Error("BACKEND_ORIGIN is not configured")
+  if (!DHROOPAI_SITE_KEY) throw new Error("NEXT_PUBLIC_BLOG_SITE_SLUG is not configured")
   return DHROOPAI_API_ORIGIN.replace(/\/+$/, "")
 }
 
