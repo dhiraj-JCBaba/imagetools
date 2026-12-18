@@ -50,6 +50,11 @@ pnpm install
 
 ## Development
 
+The blog reads published posts from DhroopAI on the server. Set
+`DHROOPAI_API_ORIGIN` and `DHROOPAI_SITE_KEY` in `lib/blog-config.ts` before
+running or deploying the site. The origin should contain only the API origin,
+with no `/api/blog` path. The API must allow requests from the deployment server.
+
 Start the dev server (with Turbopack):
 
 ```bash

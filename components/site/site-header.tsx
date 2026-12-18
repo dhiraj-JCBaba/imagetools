@@ -43,6 +43,12 @@ export function SiteHeader() {
               {tool.title}
             </Link>
           ))}
+          <Link
+            href="/blog"
+            className="rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            Blog
+          </Link>
         </nav>
         <ThemeToggle />
       </div>
