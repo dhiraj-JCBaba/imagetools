@@ -13,6 +13,7 @@ export const dynamic = "force-dynamic"
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPublishedPost(slug)
+  if (!post) return { title: "Article | iloveimage Blog" }
   return createPageMetadata({
     title: `${post.title} | iloveimage Blog`,
     description: post.excerpt || post.title,
@@ -23,6 +24,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params
   const post = await getPublishedPost(slug)
+  if (!post) {
+    return (
+      <PageShell>
+        <article className="mx-auto w-full max-w-3xl space-y-4">
+          <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground">
+            ← All articles
+          </Link>
+          <h1 className="text-3xl font-semibold tracking-tight">Article unavailable</h1>
+          <p className="text-muted-foreground">
+            This article could not be loaded right now. Please try again later.
+          </p>
+        </article>
+      </PageShell>
+    )
+  }
   return (
     <PageShell>
       <article className="mx-auto w-full max-w-3xl space-y-7">

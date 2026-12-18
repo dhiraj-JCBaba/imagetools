@@ -46,8 +46,13 @@ export default async function BlogPage() {
             {post.excerpt && <p className="mt-3 leading-7 text-muted-foreground">{post.excerpt}</p>}
           </article>
         ))}
-        {posts.length === 0 && (
+        {posts?.length === 0 && (
           <p className="text-muted-foreground">No published posts yet.</p>
+        )}
+        {posts === null && (
+          <p className="text-muted-foreground">
+            Articles are temporarily unavailable. Please try again later.
+          </p>
         )}
       </section>
     </PageShell>

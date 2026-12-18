@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation"
 import { DHROOPAI_API_ORIGIN, DHROOPAI_SITE_KEY } from "@/lib/blog-config"
 
 export type BlogPost = {
@@ -76,8 +75,14 @@ async function request(path: string) {
   return response.json() as Promise<unknown>
 }
 
-export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const payload = await request("/api/blog/posts")
+export async function getPublishedPosts(): Promise<BlogPost[] | null> {
+  let payload: unknown
+  try {
+    payload = await request("/api/blog/posts")
+  } catch (error) {
+    console.error("Unable to load DhroopAI blog posts:", error)
+    return null
+  }
   if (payload === null) return []
   const root = record(payload)
   const values = Array.isArray(payload)
@@ -95,12 +100,19 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
     .filter((post): post is BlogPost => post !== null)
 }
 
-export async function getPublishedPost(slug: string): Promise<BlogPost> {
-  const payload = await request(`/api/blog/posts/${encodeURIComponent(slug)}`)
+export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
+  let payload: unknown
+  try {
+    payload = await request(`/api/blog/posts/${encodeURIComponent(slug)}`)
+  } catch (error) {
+    console.error("Unable to load DhroopAI blog post:", error)
+    return null
+  }
+  if (payload === null) return null
   const root = record(payload)
   const value = root?.post ?? record(root?.data)?.post ?? root?.data ?? payload
-  if (!isPublished(value)) notFound()
+  if (!isPublished(value)) return null
   const post = normalizePost(value)
-  if (!post || post.slug !== slug) notFound()
+  if (!post || post.slug !== slug) return null
   return post
 }
