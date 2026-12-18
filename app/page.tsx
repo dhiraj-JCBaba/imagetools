@@ -22,11 +22,6 @@ export const metadata: Metadata = createPageMetadata({
   description:
     "Resize, crop, convert, or clean up pictures without uploading. Choose a tool and get a finished image instantly in your browser, with files kept on-device.",
   path: "/",
-  keywords: [
-    "browser image tools",
-    "free online image editor",
-    "private image converter",
-  ],
 })
 
 const highlights = [
@@ -65,7 +60,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">

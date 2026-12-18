@@ -5,7 +5,7 @@ import Link from "next/link"
 
 import { PageShell } from "@/components/site/page-shell"
 import { getPublishedPost } from "@/lib/blog"
-import { createPageMetadata } from "@/lib/site-metadata"
+import { createPageMetadata, getCanonicalUrl } from "@/lib/site-metadata"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -15,11 +15,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPublishedPost(slug)
   if (!post) return { title: "Article | iloveimage Blog" }
-  return createPageMetadata({
-    title: `${post.title} | iloveimage Blog`,
-    description: post.excerpt || post.title,
+  const title = post.metaTitle || `${post.title} | iloveimage Blog`
+  const description = post.description || post.excerpt || post.title
+  const metadata = createPageMetadata({
+    title,
+    description,
     path: `/blog/${encodeURIComponent(post.slug)}`,
   })
+  const image = post.images?.find((item) => item.placeAfter === null)?.url || post.imageUrl || undefined
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      publishedTime: post.publishedAt ?? undefined,
+      modifiedTime: post.updatedAt || undefined,
+      images: image ? [{ url: image, alt: post.images?.[0]?.alt || post.imageAlt || post.title }] : metadata.openGraph?.images,
+    },
+    twitter: {
+      ...metadata.twitter,
+      images: image ? [image] : metadata.twitter?.images,
+    },
+  }
 }
 
 export default async function BlogArticlePage({ params }: Props) {
@@ -41,8 +58,19 @@ export default async function BlogArticlePage({ params }: Props) {
     )
   }
   const heroImage = (post.images ?? []).find((image) => image.placeAfter === null) ?? null
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description || post.excerpt,
+    mainEntityOfPage: getCanonicalUrl(`/blog/${encodeURIComponent(post.slug)}`),
+    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+    ...(heroImage?.url || post.imageUrl ? { image: heroImage?.url || post.imageUrl } : {}),
+  }
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData).replace(/</g, "\\u003c") }} />
       <article className="mx-auto w-full max-w-3xl space-y-7">
         <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground">
           ← All articles

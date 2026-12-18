@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/site/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import {
   SITE_DESCRIPTION,
-  SITE_KEYWORDS,
   SITE_LOCALE,
   SITE_NAME,
   getCanonicalUrl,
@@ -24,7 +23,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [...SITE_KEYWORDS],
   alternates: {
     canonical: "/",
   },
@@ -98,11 +96,19 @@ export default function RootLayout({
         inLanguage: "en-US",
       },
       {
-        "@type": "SoftwareSourceCode",
+        "@type": "SoftwareApplication",
         name: SITE_NAME,
-        license: "https://opensource.org/license/mit",
         url: siteUrl,
-        programmingLanguage: ["TypeScript"],
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript and a modern web browser.",
+        description: SITE_DESCRIPTION,
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
       },
     ],
   }
@@ -120,7 +126,7 @@ export default function RootLayout({
           id="structured-data-site"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
         <ThemeProvider>

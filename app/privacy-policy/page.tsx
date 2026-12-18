@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { InformationPage } from "@/components/site/information-page"
-import { createPageMetadata } from "@/lib/site-metadata"
+import { createPageMetadata, SITE_URL } from "@/lib/site-metadata"
 
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy – iloveimage",
@@ -20,10 +20,10 @@ export default function PrivacyPolicyPage() {
       <p>
         Applies to{" "}
         <a
-          href="https://iloveimage.app"
+          href={SITE_URL}
           className="text-primary underline underline-offset-4"
         >
-          https://iloveimage.app
+          {SITE_URL}
         </a>
         . Last updated: December 16, 2026.
       </p>

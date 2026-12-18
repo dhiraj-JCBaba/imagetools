@@ -1,30 +1,12 @@
 import type { Metadata } from "next"
 
 export const SITE_NAME = "iloveimage"
-export const SITE_URL = "https://iloveimage.app"
+export const SITE_URL = "https://iloveimage.rihasoft.in"
 export const SITE_TAGLINE =
   "Quick image edits, right in your browser."
 export const SITE_DESCRIPTION =
   "Resize, crop, convert, or clean up pictures without uploading. Choose a tool and get a finished image instantly in your browser, with files kept on-device."
 export const SITE_LOCALE = "en_US"
-export const SITE_KEYWORDS = [
-  "image tools",
-  "free image tools",
-  "open source image tools",
-  "online image tools",
-  "browser image tools",
-  "private image tools",
-  "image converter",
-  "image resizer",
-  "image cropper",
-  "svg to png converter",
-  "webp to png",
-  "circle crop image",
-  "aspect ratio crop image",
-  "trim transparent pixels",
-  "rounded corners image",
-] as const
-
 export function getSiteUrl() {
   return SITE_URL
 }
@@ -73,12 +55,10 @@ export function createPageMetadata({
   title,
   description,
   path = "/",
-  keywords = [],
 }: {
   title: string
   description: string
   path?: string
-  keywords?: string[]
 }): Metadata {
   const url = getCanonicalUrl(path)
   const socialImageUrl = getSocialImageUrl()
@@ -86,7 +66,6 @@ export function createPageMetadata({
   return {
     title: { absolute: title },
     description,
-    keywords: [...SITE_KEYWORDS, ...keywords],
     alternates: {
       canonical: path,
     },

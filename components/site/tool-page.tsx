@@ -32,7 +32,7 @@ export function ToolPage({
         id={`structured-data-${path.replaceAll("/", "-") || "home"}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
       <PageHero title={title} description={description} accent={accent} />
