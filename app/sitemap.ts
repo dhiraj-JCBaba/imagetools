@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date()
-  const posts = (await getPublishedPosts()) ?? []
+  const posts = await getPublishedPosts()
   const routes = [
     "/",
     ...TOOL_DEFINITIONS.map((tool) => tool.href),

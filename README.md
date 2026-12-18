@@ -50,11 +50,32 @@ pnpm install
 
 ## Development
 
-The blog reads published posts from DhroopAI on the server. Configure
-`BACKEND_ORIGIN` with the DhroopAI backend origin and
-`NEXT_PUBLIC_BLOG_SITE_SLUG=iloveimage-blog` in the deployment environment. The
-origin should contain the backend base path, if applicable, but not
-`/api/blog/posts`. The API must allow requests from the deployment server.
+The blog stores drafts and published posts in iloveimage's own MongoDB database.
+Set `MONGODB_URI`, `MONGODB_DATABASE`, `SUPABASE_URL`,
+`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BLOG_IMAGES_BUCKET`, and
+`BLOG_ADMIN_PASSWORD` in `.env.local` for local development. Copy variable names
+and placeholders from `.env.example`; put real values only in `.env.local` or
+your production host's secret environment settings (Vercel: Project Settings →
+Environment Variables), then redeploy. Use an iloveimage-owned MongoDB database
+and Supabase project. Never expose MongoDB or Supabase secret keys through a
+`NEXT_PUBLIC_` variable.
+
+Open `/admin/blog` to manage posts. The route uses HTTP Basic authentication;
+set `BLOG_ADMIN_PASSWORD` locally and in production. In Admin, paste the JSON
+copy from DhroopAI and choose “Import into editor”. Imported posts remain unsaved
+drafts until you choose “Save draft” or explicitly “Publish”. Public image URLs
+are copied into the public `blog-images` Supabase Storage bucket. Originals and
+optimized WebP display/thumbnail variants are stored at
+`posts/{postId}/{imageId}/...`; MongoDB stores only their paths, URLs, alt text,
+dimensions, MIME type, filename, and placement. Configure the bucket as public
+for delivery; the server creates or updates the configured bucket as public on
+first upload. Uploads and deletes go through authenticated server routes.
+Imported image URLs must be public HTTPS JPEG, PNG, or WebP images, no larger
+than 12 MB, 8,000 pixels on either side, or 40 megapixels. Failed images are
+reported and omitted while article text can still be saved. Do not delete
+storage objects when merely unpublishing a post. DhroopAI's existing published
+posts are not deleted or modified; copy/import them into this database and
+explicitly publish them here to keep them on iloveimage's blog.
 
 Start the dev server (with Turbopack):
 

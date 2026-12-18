@@ -23,10 +23,10 @@ export default async function BlogPage() {
       <section aria-label="Published articles" className="grid gap-5 md:grid-cols-2">
         {posts?.map((post) => (
           <article key={post.slug} className="rounded-2xl border bg-card p-6 shadow-sm">
-            {post.imageUrl && (
+            {(post.images?.[0]?.thumbnailUrl || post.imageUrl) && (
               <Image
-                src={post.imageUrl}
-                alt={post.imageAlt}
+                src={post.images?.[0]?.thumbnailUrl || post.imageUrl}
+                alt={post.images?.[0]?.alt || post.imageAlt}
                 width={1200}
                 height={675}
                 unoptimized
@@ -43,7 +43,7 @@ export default async function BlogPage() {
                 {new Date(post.publishedAt).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })}
               </time>
             )}
-            {post.excerpt && <p className="mt-3 leading-7 text-muted-foreground">{post.excerpt}</p>}
+            {(post.excerpt || post.description) && <p className="mt-3 leading-7 text-muted-foreground">{post.excerpt || post.description}</p>}
           </article>
         ))}
         {posts?.length === 0 && (

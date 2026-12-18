@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Fragment } from "react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -39,6 +40,7 @@ export default async function BlogArticlePage({ params }: Props) {
       </PageShell>
     )
   }
+  const heroImage = (post.images ?? []).find((image) => image.placeAfter === null) ?? null
   return (
     <PageShell>
       <article className="mx-auto w-full max-w-3xl space-y-7">
@@ -53,10 +55,10 @@ export default async function BlogArticlePage({ params }: Props) {
             </time>
           )}
         </header>
-        {post.imageUrl && (
+        {(heroImage?.url || (!(post.images ?? []).length && post.imageUrl)) && (
           <Image
-            src={post.imageUrl}
-            alt={post.imageAlt}
+            src={heroImage?.url || post.imageUrl}
+            alt={heroImage?.alt || post.imageAlt}
             width={1200}
             height={675}
             unoptimized
@@ -64,7 +66,8 @@ export default async function BlogArticlePage({ params }: Props) {
           />
         )}
         {post.excerpt && <p className="text-lg leading-8 text-muted-foreground">{post.excerpt}</p>}
-        <div className="whitespace-pre-wrap text-base leading-8 text-foreground">{post.content}</div>
+        <div className="space-y-5 text-base leading-8 text-foreground">{post.body.split(/\n\s*\n/).map((paragraph, index) => <Fragment key={index}><p className="whitespace-pre-wrap">{paragraph}</p>{(post.images ?? []).filter((image) => image.id !== heroImage?.id && (image.placeAfter === index || image.placeAfter === String(index) || (typeof image.placeAfter === "string" && image.placeAfter === paragraph))).map((image) => <figure key={image.id} className="space-y-2"><Image src={image.url} alt={image.alt} width={image.width} height={image.height} unoptimized className="h-auto w-full rounded-2xl border"/><figcaption className="text-sm text-muted-foreground">{image.alt}</figcaption></figure>)}</Fragment>)}</div>
+        {post.faqs.length > 0 && <section className="space-y-5 border-t pt-6"><h2 className="text-2xl font-semibold">FAQs</h2>{post.faqs.map((faq, index) => <div key={`${index}-${faq.question}`}><h3 className="font-semibold">{faq.question}</h3><p className="mt-1 whitespace-pre-wrap text-muted-foreground">{faq.answer}</p></div>)}</section>}
       </article>
     </PageShell>
   )
