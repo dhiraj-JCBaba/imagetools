@@ -21,7 +21,7 @@ export default async function BlogPage() {
     <PageShell>
       <PageHero title="Blog" description="Guides and tips for working with images." />
       <section aria-label="Published articles" className="grid gap-5 md:grid-cols-2">
-        {posts.map((post) => (
+        {posts?.map((post) => (
           <article key={post.slug} className="rounded-2xl border bg-card p-6 shadow-sm">
             {post.imageUrl && (
               <Image
