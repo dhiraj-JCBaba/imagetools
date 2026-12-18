@@ -7,6 +7,8 @@ import { PageShell } from "@/components/site/page-shell"
 import { getPublishedPosts } from "@/lib/blog"
 import { createPageMetadata } from "@/lib/site-metadata"
 
+export const dynamic = "force-dynamic"
+
 export const metadata: Metadata = createPageMetadata({
   title: "Blog | iloveimage",
   description: "Guides and tips for working with images using iloveimage tools.",
