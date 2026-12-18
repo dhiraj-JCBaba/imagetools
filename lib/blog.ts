@@ -12,8 +12,12 @@ export type BlogPost = {
 
 function getApiOrigin() {
   if (!DHROOPAI_API_ORIGIN) throw new Error("BACKEND_ORIGIN is not configured")
-  if (!DHROOPAI_SITE_KEY) throw new Error("NEXT_PUBLIC_BLOG_SITE_SLUG is not configured")
   return DHROOPAI_API_ORIGIN.replace(/\/+$/, "")
+}
+
+function getSiteKey() {
+  if (!DHROOPAI_SITE_KEY) throw new Error("NEXT_PUBLIC_BLOG_SITE_SLUG is not configured")
+  return DHROOPAI_SITE_KEY
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -67,7 +71,7 @@ function isPublished(value: unknown) {
 
 async function request(path: string) {
   const url = new URL(`${getApiOrigin()}${path}`)
-  url.searchParams.set("site", DHROOPAI_SITE_KEY)
+  url.searchParams.set("site", getSiteKey())
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
     next: { revalidate: 300 },
