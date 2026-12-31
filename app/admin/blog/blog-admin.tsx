@@ -79,12 +79,41 @@ export function BlogAdmin() {
 
   async function uploadImage(file?: File) {
     if (!file) return
-    const form = new FormData(); form.set("file", file); form.set("postId", post.postId); form.set("alt", post.imageAlt)
-    const response = await fetch("/api/admin/blog/images", { method: "POST", body: form })
-    const result = await response.json()
-    if (!response.ok) { setError(result.error ?? "Image upload failed."); return }
-    update("images", [...post.images, result])
-    setMessage("Original and optimized WebP image variants uploaded.")
+    setError("")
+    setMessage("")
+
+    try {
+      const form = new FormData()
+      form.set("file", file)
+      form.set("postId", post.postId)
+      form.set("alt", post.imageAlt)
+
+      const response = await fetch("/api/admin/blog/images", {
+        method: "POST",
+        body: form,
+      })
+      let result: StoredImage & { error?: string }
+
+      try {
+        result = await response.json()
+      } catch {
+        result = {} as StoredImage & { error?: string }
+      }
+
+      if (response.status === 413) {
+        throw new Error(
+          "Vercel rejected this upload because it exceeds the function request limit. Choose an image under 4.5 MB or configure direct-to-storage uploads."
+        )
+      }
+      if (!response.ok) {
+        throw new Error(result.error ?? "Image upload failed.")
+      }
+
+      update("images", [...post.images, result])
+      setMessage("Original and optimized WebP image variants uploaded.")
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Image upload failed.")
+    }
   }
 
   async function removePost() {
