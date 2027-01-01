@@ -146,10 +146,34 @@ async function ensurePublicBucket(base: string, bucket: string, key: string) {
         return
       }
       if (!response.ok) throw new Error(`Could not inspect Supabase bucket (${response.status}).`)
-      const details = await response.json() as { public?: boolean }
-      if (!details.public) {
-        const updated = await fetch(`${base}/storage/v1/bucket/${encodeURIComponent(bucket)}`, { method: "PUT", headers, body: JSON.stringify({ public: true, file_size_limit: MAX_BYTES, allowed_mime_types: Object.keys(MIME_EXT) }) })
-        if (!updated.ok) throw new Error(`Could not make Supabase bucket public (${updated.status}).`)
+      const details = await response.json() as {
+        public?: boolean
+        file_size_limit?: number | string | null
+        allowed_mime_types?: string[] | null
+      }
+      const allowedMimeTypes = Object.keys(MIME_EXT).sort()
+      const currentMimeTypes = [...(details.allowed_mime_types ?? [])].sort()
+      const bucketNeedsUpdate =
+        details.public !== true ||
+        Number(details.file_size_limit ?? 0) !== MAX_BYTES ||
+        currentMimeTypes.join(",") !== allowedMimeTypes.join(",")
+
+      if (bucketNeedsUpdate) {
+        const updated = await fetch(`${base}/storage/v1/bucket/${encodeURIComponent(bucket)}`, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({
+            public: true,
+            file_size_limit: MAX_BYTES,
+            allowed_mime_types: allowedMimeTypes,
+          }),
+        })
+        if (!updated.ok) {
+          const details = (await updated.text()).trim().slice(0, 400)
+          throw new Error(
+            `Could not update Supabase bucket (${updated.status})${details ? `: ${details}` : "."}`
+          )
+        }
       }
     })().catch((error) => { bucketEnsures.delete(cacheKey); throw error })
     bucketEnsures.set(cacheKey, pending)
