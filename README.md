@@ -52,7 +52,8 @@ pnpm install
 
 The blog stores drafts and published posts in iloveimage's own MongoDB database.
 Set `MONGODB_URI`, `MONGODB_DATABASE`, `SUPABASE_URL`,
-`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BLOG_IMAGES_BUCKET`, and
+`SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`),
+`SUPABASE_BLOG_IMAGES_BUCKET`, and
 `BLOG_ADMIN_PASSWORD` in `.env.local` for local development. Copy variable names
 and placeholders from `.env.example`; put real values only in `.env.local` or
 your production host's secret environment settings (Vercel: Project Settings →

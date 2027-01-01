@@ -31,6 +31,24 @@ function env(name: string) {
   return value
 }
 
+function storageKey() {
+  const value = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!value) {
+    throw new Error(
+      "SUPABASE_SECRET_KEY (or legacy SUPABASE_SERVICE_ROLE_KEY) is not configured"
+    )
+  }
+  return value
+}
+
+function storageHeaders(key: string, extra: Record<string, string> = {}) {
+  const headers: Record<string, string> = { apikey: key, ...extra }
+  if (!key.startsWith("sb_secret_")) {
+    headers.Authorization = `Bearer ${key}`
+  }
+  return headers
+}
+
 function isPrivateV4(address: string) {
   const octets = address.split(".").map(Number)
   const [a, b] = octets
@@ -97,15 +115,20 @@ async function downloadImage(sourceUrl: string) {
 async function uploadObject(path: string, bytes: Buffer, mime: string) {
   const base = env("SUPABASE_URL").replace(/\/+$/, "")
   const bucket = env("SUPABASE_BLOG_IMAGES_BUCKET")
-  const key = env("SUPABASE_SERVICE_ROLE_KEY")
+  const key = storageKey()
   await ensurePublicBucket(base, bucket, key)
   const response = await fetch(`${base}/storage/v1/object/${encodeURIComponent(bucket)}/${path.split("/").map(encodeURIComponent).join("/")}`, {
     method: "POST",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": mime, "x-upsert": "false" },
+    headers: storageHeaders(key, { "Content-Type": mime, "x-upsert": "false" }),
     body: new Uint8Array(bytes),
     signal: AbortSignal.timeout(30_000),
   })
-  if (!response.ok) throw new Error(`Supabase Storage upload failed (${response.status}).`)
+  if (!response.ok) {
+    const details = (await response.text()).trim().slice(0, 400)
+    throw new Error(
+      `Supabase Storage upload failed (${response.status})${details ? `: ${details}` : "."}`
+    )
+  }
   return `${base}/storage/v1/object/public/${encodeURIComponent(bucket)}/${path.split("/").map(encodeURIComponent).join("/")}`
 }
 
@@ -115,7 +138,7 @@ async function ensurePublicBucket(base: string, bucket: string, key: string) {
   let pending = bucketEnsures.get(cacheKey)
   if (!pending) {
     pending = (async () => {
-      const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" }
+      const headers = storageHeaders(key, { "Content-Type": "application/json" })
       const response = await fetch(`${base}/storage/v1/bucket/${encodeURIComponent(bucket)}`, { headers })
       if (response.status === 404) {
         const created = await fetch(`${base}/storage/v1/bucket`, { method: "POST", headers, body: JSON.stringify({ id: bucket, name: bucket, public: true, file_size_limit: MAX_BYTES, allowed_mime_types: Object.keys(MIME_EXT) }) })
@@ -179,10 +202,10 @@ export async function deleteImageObjects(paths: string[]) {
   if (!paths.length) return
   const base = env("SUPABASE_URL").replace(/\/+$/, "")
   const bucket = env("SUPABASE_BLOG_IMAGES_BUCKET")
-  const key = env("SUPABASE_SERVICE_ROLE_KEY")
+  const key = storageKey()
   const response = await fetch(`${base}/storage/v1/object/${encodeURIComponent(bucket)}`, {
     method: "DELETE",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: storageHeaders(key, { "Content-Type": "application/json" }),
     body: JSON.stringify({ prefixes: paths }),
   })
   if (!response.ok) throw new Error(`Supabase Storage delete failed (${response.status}).`)
